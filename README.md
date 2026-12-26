@@ -1,5 +1,7 @@
 # Koru Shield MCP Server
 
+[![Koru Shield - listed on Serverdex](https://serverdex.io/brand/badge.svg)](https://serverdex.io/server/com-korushield-koru-shield?utm_source=badge)
+
 Manage your [Koru Shield](https://korushield.com) DNS protection through AI assistants. Block domains, check policies, review blocked queries, manage schedules, and more, all through natural language.
 
 ## What it does
