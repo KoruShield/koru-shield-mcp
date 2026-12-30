@@ -20,6 +20,8 @@ Exposes your Koru Shield account as [Model Context Protocol](https://modelcontex
 | `list_devices` | Devices enrolled per profile |
 | `get_entitlements` | Plan, limits, current usage |
 | `get_referral_code` | Your referral link |
+| `pause_profile` / `resume_profile` | Pause filtering up to 24 hours (parent PIN required if set) |
+| `get_device_diagnostics` | Protected check: protected, silent, or not seen |
 
 Example prompts once connected:
 
@@ -28,6 +30,15 @@ Example prompts once connected:
 - "Show me what got blocked today"
 - "Turn on adult content filtering for the whole house"
 - "Add a bedtime schedule 9pm to 7am on weekdays for the Kids profile"
+
+
+Parent PIN management and support tickets are not MCP tools by design:
+both require a browser session in the portal. Pausing through MCP still
+requires the PIN when one is set. Plans (Option A, Dec 30, 2026): Free
+$0 with caps (3 profiles, 5 linked clients, 25 rules, 7-day history),
+Guardian $8/month or $80/year, Business $10 per seat per month.
+Pre-existing Founding accounts stay unlimited. `get_entitlements`
+reports the live plan and limits.
 
 ## Setup
 

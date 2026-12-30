@@ -27,7 +27,7 @@ import rateLimit from "express-rate-limit";
 import { createHash } from "node:crypto";
 import { KoruClient, KoruApiError } from "./koru-client.js";
 
-const VERSION = "1.0.0";
+const VERSION = "1.1.0";
 
 function getClient(apiKey?: string): KoruClient {
   const key = apiKey || process.env.KORU_SHIELD_API_KEY;
@@ -213,6 +213,35 @@ export function createServer(apiKey?: string): McpServer {
   server.registerTool("get_referral_code", {
     description: "Get the account referral code and link for the give-a-month-get-a-month program.",
   }, async () => run(async () => ok(await getClient(apiKey).get("/referrals/code"))));
+
+  // ---------- Pause / resume / Protected check (Dec 30, 2026) ----------
+  server.registerTool("pause_profile", {
+    description: "Pause filtering for a profile for up to 24 hours (portal presets: 15, 60, or until tomorrow). If a parent PIN is set on the account, pin is required. Filtering resumes automatically at expiry.",
+    inputSchema: {
+      profile_id: ProfileId,
+      minutes: z.number().int().min(1).max(1440).describe("Pause length in minutes, 1 to 1440"),
+      pin: z.string().regex(/^[0-9]{4,6}$/).optional().describe("Parent PIN, only if one is set on the account"),
+    },
+  }, async ({ profile_id, minutes, pin }) => run(async () =>
+    ok(await getClient(apiKey).post(`/v1/profiles/${encodePath(profile_id)}/pause`, { minutes, pin }))));
+
+  server.registerTool("resume_profile", {
+    description: "Resume filtering for a paused profile immediately. If a parent PIN is set on the account, pin is required.",
+    inputSchema: {
+      profile_id: ProfileId,
+      pin: z.string().regex(/^[0-9]{4,6}$/).optional().describe("Parent PIN, only if one is set on the account"),
+    },
+  }, async ({ profile_id, pin }) => run(async () =>
+    ok(await getClient(apiKey).post(`/v1/profiles/${encodePath(profile_id)}/resume`, { pin }))));
+
+  server.registerTool("get_device_diagnostics", {
+    description: "Protected check for one device: protection_state is protected (seen within 24h), silent (over 24h), or not_seen, plus last query age and 24h query/blocked counts.",
+    inputSchema: {
+      profile_id: ProfileId,
+      device_id: IdSchema.describe("Device ID (use list_devices to discover IDs)"),
+    },
+  }, async ({ profile_id, device_id }) => run(async () =>
+    ok(await getClient(apiKey).get(`/v1/profiles/${encodePath(profile_id)}/devices/${encodePath(device_id)}/diagnostics`))));
 
   return server;
 }
