@@ -1,5 +1,15 @@
 # Koru Shield MCP Server
 
+<p align="center"><img src="assets/logo.png" width="128" alt="Koru Shield logo"></p>
+
+Manage Koru Shield DNS filtering through AI assistants: profiles, rules, categories, schedules, logs, pause with parent PIN, Protected device checks, plane and hotel WiFi support, whole-home protection. Free account at [korushield.com](https://korushield.com). Support: summit@korushield.com, [contact](https://korushield.com/contact/), [privacy](https://korushield.com/privacy/).
+
+![Protection active](assets/01-protection-active.png)
+![See why it was blocked](assets/02-see-why-blocked.png)
+![Pause with a parent PIN](assets/03-pause-parent-pin.png)
+![Works on plane and hotel WiFi](assets/04-plane-hotel-wifi.png)
+![Protect the whole home](assets/05-whole-home.png)
+
 [![Koru Shield - listed on Serverdex](https://serverdex.io/brand/badge.svg)](https://serverdex.io/server/com-korushield-koru-shield?utm_source=badge)
 
 Manage your [Koru Shield](https://korushield.com) DNS protection through AI assistants. Block domains, check policies, review blocked queries, manage schedules, and more, all through natural language.

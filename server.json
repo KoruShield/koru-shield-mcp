@@ -1,29 +1,33 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "description": "Manage Koru Shield DNS filtering: profiles, rules, pause with parent PIN, Protected checks, logs.",
+  "icons": [
+    {
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ],
+      "src": "https://raw.githubusercontent.com/KoruShield/koru-shield-mcp/main/assets/logo.png"
+    }
+  ],
   "name": "com.korushield/koru-shield",
-  "description": "Manage Koru Shield DNS filtering: profiles, rules, categories, schedules, and logs.",
-  "repository": {
-    "url": "https://github.com/KoruShield/koru-shield-mcp",
-    "source": "github"
-  },
-  "version": "1.0.1",
   "packages": [
     {
-      "registryType": "npm",
-      "identifier": "korushield-mcp-server",
-      "version": "1.0.1",
-      "transport": {
-        "type": "stdio"
-      },
       "environmentVariables": [
         {
           "description": "Your Koru Shield API key (create one in the dashboard at https://my.korushield.com under Settings > API Keys)",
-          "isRequired": true,
           "format": "string",
+          "isRequired": true,
           "isSecret": true,
           "name": "KORU_SHIELD_API_KEY"
         }
-      ]
+      ],
+      "identifier": "korushield-mcp-server",
+      "registryType": "npm",
+      "transport": {
+        "type": "stdio"
+      },
+      "version": "1.1.0"
     }
   ],
   "remotes": [
@@ -31,5 +35,12 @@
       "type": "streamable-http",
       "url": "https://mcp.korushield.com/mcp"
     }
-  ]
+  ],
+  "repository": {
+    "source": "github",
+    "url": "https://github.com/KoruShield/koru-shield-mcp"
+  },
+  "title": "Koru Shield",
+  "version": "1.1.0",
+  "websiteUrl": "https://korushield.com"
 }
